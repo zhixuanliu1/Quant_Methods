@@ -10,7 +10,7 @@ filters:
   - quarto # keep Quarto's built-ins as the last filter or it won't work
 ---
 
-This week, we will focus on clustering analysis on the attainment and disadvantage variables of schools in England, aiming to identify the groups within these schools in terms of attainment and disadvantange dimensions.
+This week, we will focus on clustering analysis on the attainment and disadvantage variables of schools in England, aiming to identify the groups within these schools in terms of attainment and disadvantage dimensions.
 
 The practical consists of the following steps:
 
@@ -189,7 +189,7 @@ The metadata of the school data is available [here](https://github.com/huanfache
 29. **SCHOOLTYPE.x**: Official classification of the school type (e.g., Academy, Community, Voluntary Aided).
 30. **RELCHAR**: Religious character of the school (e.g., Church of England, Roman Catholic, None).
 31. **ADMPOL.y**: Admission policy type (e.g., non-selective, selective).
-32. **ADMPOL_PT**: Percentage breakdown related to admission policy (context-specific).
+32. **ADMPOL_PT**: Admission policy category (e.g., selective, non-selective in a highly selective area, other non-selective).
 33. **gender_name**: Gender intake of the school (Mixed, Boys, Girls).
 34. **OFSTEDRATING**: Latest Ofsted inspection overall effectiveness grade.
 35. **MINORGROUP**: Ethnic minority group classification for aggregation purposes.
@@ -794,7 +794,7 @@ table(df_school_london$cluster_hier)
 #### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
-df_hc = df_school_reduced.copy()
+df_hc = df_reduced_imputed.copy()
 df_hc = df_hc.assign(cluster_hier=hier_labels)
 df_hc_centroid = df_hc.groupby('cluster_hier').mean()
 
@@ -806,7 +806,7 @@ radar_plot_cluster_centroids(df_hc_centroid)
 ```{r}
 #| fig-width: 10
 #| fig-height: 7
-df_hc_centroid <- df_school_reduced |>
+df_hc_centroid <- df_reduced_imputed |>
   mutate(cluster_hier = paste("Cluster", hier_labels)) |>
   group_by(cluster_hier) |>
   summarise(across(everything(), ~ mean(.x, na.rm = TRUE))) |>
@@ -1148,7 +1148,7 @@ ggplot() +
 
 We've seen two maps of clusters of London schools, each with 5 clusters. Please note that the cluster numbering (0-5) is nominal rather than ordinal; it doesn't indicate an order. In addition, we can't compare Cluster 0 from Kmeans with Cluster 0 from hierarchical clustering.
 
-The Kmeans clustering map shows that most schools in Cluster 3 are in Inner London, while most of the schools in Cluster 0 or 4 are outsider Inner London.
+The Kmeans clustering map shows that most schools in Cluster 3 are in Inner London, while most of the schools in Cluster 0 or 4 are outside Inner London.
 
 In comparison, the hierarchical clustering map shows that Cluster 0 are mostly in Inner London. For further analysis, we can link the clustering with spatial or socio-economic variables to check why these clusters are concentrated in space.
 
